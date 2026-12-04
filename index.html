@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraCast — Country &amp; Weather Explorer | MIS455</title>
+  <meta
+    name="description"
+    content="Explore real-time country profiles and live meteorological forecasts powered by REST Countries and Open-Meteo APIs."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="TerraCast Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">TerraCast</span>
+          <span class="brand-tag">MIS455 API Explorer</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#search-section" class="nav-link">Search</a>
+        <a href="#results-section" class="nav-link">Countries</a>
+        <a href="#api-sources" class="nav-link">API Sources</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">&deg;C</button>
+          <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">&deg;F</button>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero & Search Section -->
+    <section id="search-section" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Live REST Countries &amp; Open-Meteo Data
+        </div>
+        <h1 class="hero-title">Discover Countries &amp; Live Weather Insights</h1>
+        <p class="hero-subtitle">
+          Search any nation around the globe to inspect demographics, capitals, currencies, and real-time meteorological forecasts.
+        </p>
+
+        <form id="search-form" class="search-bar" role="search" aria-label="Search for a country">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="country-input"
+              name="country"
+              placeholder="Search by country name (e.g., Bangladesh, Japan)..."
+              autocomplete="off"
+              aria-label="Country name"
+            />
+            <button type="button" id="clear-search" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+          </div>
+          <button type="submit" class="btn btn-primary search-submit">Search Country</button>
+        </form>
+
+        <div class="quick-picks" aria-label="Quick country suggestions">
+          <span class="quick-label">Try:</span>
+          <button type="button" class="chip" data-country="Bangladesh">Bangladesh</button>
+          <button type="button" class="chip" data-country="Japan">Japan</button>
+          <button type="button" class="chip" data-country="Switzerland">Switzerland</button>
+          <button type="button" class="chip" data-country="Brazil">Brazil</button>
+          <button type="button" class="chip" data-country="Canada">Canada</button>
+          <button type="button" class="chip" data-country="Egypt">Egypt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results & Controls Section -->
+    <section id="results-section" class="results-section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <h2 id="results-heading" class="section-title">Featured Countries</h2>
+            <span id="results-count" class="count-pill">Loading...</span>
+          </div>
+
+          <div class="toolbar-right">
+            <label for="region-filter" class="sr-only">Filter by region</label>
+            <select id="region-filter" class="region-select">
+              <option value="all">All Regions</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="Americas">Americas</option>
+              <option value="Africa">Africa</option>
+              <option value="Oceania">Oceania</option>
+            </select>
+            <button type="button" id="reset-btn" class="btn btn-ghost">Show Featured</button>
+          </div>
+        </div>
+
+        <!-- Status Banner (for errors / empty results) -->
+        <div id="status-message" class="status-box hidden" role="status" aria-live="polite"></div>
+
+        <!-- Countries Grid -->
+        <div id="countries-grid" class="countries-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Weather More Details Modal -->
+  <div id="weather-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-country-name">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <img id="modal-flag" class="modal-flag" src="" alt="" />
+          <div>
+            <h2 id="modal-country-name" class="modal-title">Country Weather</h2>
+            <p id="modal-location-sub" class="modal-subtitle">Fetching coordinates...</p>
+          </div>
+        </div>
+        <div class="modal-header-actions">
+          <div class="unit-toggle" role="group" aria-label="Modal temperature unit">
+            <button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">&deg;C</button>
+            <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">&deg;F</button>
+          </div>
+          <button type="button" id="close-modal" class="modal-close" aria-label="Close weather details">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-body" class="modal-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="api-sources" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20"></path>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </span>
+          <span class="brand-name">TerraCast</span>
+        </div>
+        <p class="footer-desc">
+          Built for <strong>MIS455 [API] Assignment</strong>. Combines global country profiles with live meteorological telemetry using open RESTful APIs.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Data Providers</h3>
+        <ul class="footer-list">
+          <li>
+            <a href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">
+              REST Countries
+            </a>
+            &amp;
+            <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer">
+              Countries.dev Open API
+            </a>
+          </li>
+          <li>
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+              Open-Meteo Weather Forecast API
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-list">
+          <li><a href="#search-section">Country Search</a></li>
+          <li><a href="#results-section">Country Grid</a></li>
+          <li><a href="#top">Back to Top</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 TerraCast &mdash; MIS455 API Integration Assignment</p>
+      <p class="footer-note">No API keys exposed &middot; Real-time client-side fetch</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
